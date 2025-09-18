@@ -14,6 +14,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Ajustes responsive mínimos para mobile sin tocar styles.css */
+    :root { --brand: #22797A; }
+    @media (max-width: 768px) {
+      .site-header .nav { display: none; }
+      .site-header .button--primary { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
+    @media (min-width: 769px) {
+      .menu-toggle { display: none; }
+      #mobile-menu { display: none !important; }
+    }
+    .menu-toggle {
+      align-items: center; justify-content: center; width: 40px; height: 40px;
+      border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; color: #111827;
+    }
+    #mobile-menu { display: none; background: #fff; border-top: 1px solid #f1f5f9; }
+    #mobile-menu.open { display: block; }
+    #mobile-menu .mobile-links a { display: block; padding: 12px 16px; color: #111827; text-decoration: none; }
+    #mobile-menu .mobile-links a:hover { background: #f8fafc; }
+    #mobile-menu .whatsapp { display: block; margin: 8px 16px 16px; text-align: center; background: var(--brand); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  </style>
   <meta property="og:title" content="Consultorio Odontológico SMILE - Rosario" />
   <meta property="og:description" content="Consultorio Odontológico SMILE en Rosario. Odontología integral, ortodoncia, implantes y estética facial con trato cálido y personalizado." />
   <meta property="og:type" content="website" />
@@ -66,6 +88,19 @@
         <a href="#contacto">Contacto</a>
       </nav>
       <a class="button button--primary" href="https://wa.me/543751661414">WhatsApp</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+    <div id="mobile-menu">
+      <div class="mobile-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#porque">¿Por qué SMILE?</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a class="whatsapp" href="https://wa.me/543751661414">Reservar</a>
     </div>
   </header>
 
@@ -329,6 +364,29 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const mobile = document.getElementById('mobile-menu');
+    if (toggle && mobile) {
+      let isOpen = false;
+      toggle.addEventListener('click', () => {
+        isOpen = !isOpen;
+        mobile.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Cerrar 0.3s después de hacer click en un item del menú móvil
+      const links = mobile.querySelectorAll('.mobile-links a, .whatsapp');
+      links.forEach((el) => {
+        el.addEventListener('click', () => {
+          setTimeout(() => {
+            mobile.classList.remove('open');
+            isOpen = false;
+            toggle.setAttribute('aria-expanded', 'false');
+          }, 300);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
